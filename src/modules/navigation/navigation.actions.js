@@ -1,9 +1,11 @@
 import { mainKeyboard } from "../../bot/keyboards/main.keyboard.js";
 import { welcomeMessage } from "../../content/welcome.js";
+import { clearUserStates } from "./clear-user-states.js";
 
 export function registerNavigationActions(bot) {
   bot.action("MAIN_MENU", async (ctx) => {
     await ctx.answerCbQuery();
+    clearUserStates(ctx.from.id);
 
     try {
       const keyboard = await mainKeyboard(ctx.from.id);

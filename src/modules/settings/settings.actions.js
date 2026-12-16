@@ -17,6 +17,10 @@ import {
 
 const supportInputState = new Map();
 
+export function clearSupportInputState(telegramId) {
+  supportInputState.delete(telegramId);
+}
+
 async function isAuthorizedAdmin(telegramId) {
   const admins = await UserRepository.findAdmins();
 
@@ -59,6 +63,7 @@ export function registerAdminSettingsActions(bot) {
     }
 
     await ctx.answerCbQuery();
+    clearSettingsState(ctx.from.id);
 
     const limits = await AdminSettingsService.getTransactionLimits();
 
