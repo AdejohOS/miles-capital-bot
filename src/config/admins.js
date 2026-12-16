@@ -1,0 +1,1 @@
+export const ADMINS = [1013037662, 9061699962];
