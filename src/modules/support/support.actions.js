@@ -9,7 +9,6 @@ export function registerSupportActions(bot) {
 
     try {
       const settings = await AdminSettingsService.getSupportSettings();
-      const channelLink = await AdminSettingsService.getChannelLink();
 
       const supportUsername = settings.username;
       if (!supportUsername) {

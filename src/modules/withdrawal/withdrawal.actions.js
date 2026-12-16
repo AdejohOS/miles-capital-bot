@@ -193,19 +193,12 @@ export function registerWithdrawalActions(bot) {
 
 <b>Reference</b>
 <code>${withdrawal.reference}</code>
-
-<b>User</b>
-@${user.username || "N/A"}
-
-<b>Name</b>
-${user.firstName || "N/A"}
-
+<b>User</b>@${user.username || "N/A"}
+<b>Name</b>${user.firstName || "N/A"}
 <b>Amount</b>
 💰 $${formatMoney(fromMinorUnits(withdrawal.amount))}
 
-<b>Network</b>
-${withdrawal.network === "BTC" ? "Bitcoin (BTC)" : "USDT (TRC20)"}
-
+<b>Network</b>${withdrawal.network === "BTC" ? "Bitcoin (BTC)" : "USDT (TRC20)"}
 <b>Wallet Address</b>
 <code>${withdrawal.address}</code>
 

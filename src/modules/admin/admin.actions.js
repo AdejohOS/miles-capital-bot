@@ -1,3 +1,4 @@
+import { Markup } from "telegraf";
 import { isAdmin } from "../../config/admin.js";
 import {
   adminKeyboard,
@@ -30,6 +31,10 @@ import {
   adminDisputeContent,
   pendingDisputesContent,
 } from "./admin.dispute.content.js";
+import {
+  adminDisputeKeyboard,
+  pendingDisputesKeyboard,
+} from "./admin.dispute.keyboard.js";
 
 export function registerAdminActions(bot) {
   // Admin dashboard
@@ -441,17 +446,15 @@ Only confirm if the payment has actually been sent.`,
           parse_mode: "HTML",
           reply_markup: Markup.inlineKeyboard([
             [
-              styledButton(
+              Markup.button.callback(
                 "✅ Yes, Payment Sent",
                 `ADMIN_CONFIRM_PAID:${withdrawalId}`,
-                "success",
               ),
             ],
             [
-              styledButton(
+              Markup.button.callback(
                 "↩️ Cancel",
                 `ADMIN_VIEW_WITHDRAWAL:${withdrawalId}`,
-                "primary",
               ),
             ],
           ]).reply_markup,
