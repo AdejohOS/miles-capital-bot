@@ -128,6 +128,14 @@ ${
         return ctx.reply("❌ Insufficient funds.");
       }
 
+      if (error.message === "Product is out of stock.") {
+        return ctx.reply("❌ Sorry, this product is currently out of stock.");
+      }
+
+      if (error.message === "Product not found.") {
+        return ctx.reply("❌ Sorry, this product is no longer available.");
+      }
+
       await ctx.reply(
         "We couldn't complete the purchase. Please contact support if funds were deducted.",
       );
