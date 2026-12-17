@@ -45,7 +45,7 @@ Showing ${start}-${end} of ${total}
 ${isCredit ? "💰" : "💸"} <b>${escapeHtml(transaction.type.toUpperCase())}</b>
 <b>Amount:</b> ${sign}$${formatMoney(fromMinorUnits(Math.abs(amount)))}
 <b>Before:</b> $${formatMoney(fromMinorUnits(transaction.balanceBefore))}
-<b>After:</b> $${formatMoney(transaction.balanceAfter)}
+<b>After:</b> $${formatMoney(fromMinorUnits(transaction.balanceAfter))}
 
 <b>Status:</b> ${escapeHtml(transaction.status)}
 `;
