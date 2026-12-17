@@ -124,6 +124,10 @@ ${
     } catch (error) {
       console.error("[ORDER] Purchase failed:", error);
 
+      if (error.message?.includes("Insufficient balance")) {
+        return ctx.reply("❌ Insufficient funds.");
+      }
+
       await ctx.reply(
         "We couldn't complete the purchase. Please contact support if funds were deducted.",
       );
