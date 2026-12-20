@@ -94,7 +94,6 @@ export function registerDepositHandler(bot) {
     }
 
     try {
-      // Retrieve the user's existing address or assign an available one.
       const assignedAddress = await AddressService.getOrAssignAddress(
         user.id,
         network,
@@ -106,13 +105,57 @@ export function registerDepositHandler(bot) {
         );
       }
 
-      // Save the deposit session for the confirmation step.
       setDepositState(ctx.from.id, {
         network,
         amountCents,
         address: assignedAddress.address,
         step: "AWAITING_CONFIRMATION",
       });
+
+      // Notify administrators about the new deposit request.
+      const admins = await UserRepository.findAdmins();
+
+      for (const admin of admins) {
+        try {
+          await ctx.telegram.sendMessage(
+            admin.telegramId,
+            `🆕 <b>NEW DEPOSIT REQUEST</b>
+
+━━━━━━━━━━━━━━━━━━
+
+👤 <b>User Details</b>
+Name: ${escapeHtml(user.firstName || "N/A")}
+Username: ${user.username ? `@${escapeHtml(user.username)}` : "No Username"}
+Telegram ID: <code>${ctx.from.id}</code>
+
+🌐 <b>Payment Network</b>
+${NETWORK_NAMES[network]}
+
+💰 <b>Deposit Amount</b>
+${formatUsd(amountCents)}
+
+🏦 <b>Assigned Deposit Address</b>
+<code>${escapeHtml(assignedAddress.address)}</code>
+
+🟡 <b>Status</b>
+Waiting for blockchain payment.
+
+⚠️ The user has not yet confirmed payment.`,
+            {
+              parse_mode: "HTML",
+            },
+          );
+        } catch (notificationError) {
+          logger.error(
+            {
+              error: notificationError,
+              adminTelegramId: admin.telegramId,
+              userTelegramId: ctx.from.id,
+            },
+            "Failed to notify admin about deposit request",
+          );
+        }
+      }
 
       const message = `
 <b>YOUR DEPOSIT DETAILS</b>
