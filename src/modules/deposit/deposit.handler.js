@@ -120,9 +120,7 @@ export function registerDepositHandler(bot) {
           await ctx.telegram.sendMessage(
             admin.telegramId,
             `🆕 <b>NEW DEPOSIT REQUEST</b>
-
 ━━━━━━━━━━━━━━━━━━
-
 👤 <b>User Details</b>
 Name: ${escapeHtml(user.firstName || "N/A")}
 Username: ${user.username ? `@${escapeHtml(user.username)}` : "No Username"}
