@@ -132,8 +132,7 @@ ${NETWORK_NAMES[network]}
 💰 <b>Deposit Amount</b>
 ${formatUsd(amountCents)}
 
-🏦 <b>Assigned Deposit Address</b>
-<code>${escapeHtml(assignedAddress.address)}</code>
+<pre>${escapeHtml(assignedAddress.address)}</pre>
 
 🟡 <b>Status</b>
 Waiting for blockchain payment.
